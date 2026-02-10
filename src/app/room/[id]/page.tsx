@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { api, getToken } from '@/lib/api';
+import { api, getToken, WS_BASE } from '@/lib/api';
 import { useUser } from '@/lib/store';
 import { RoomDetail, ChatEvent } from '@/lib/types';
 
@@ -31,7 +31,7 @@ export default function RoomPage() {
   // Chat WebSocket
   useEffect(() => {
     if (!token) return;
-    const ws = new WebSocket(`ws://localhost:8080/games/${gameId}/chat?token=${token}`);
+    const ws = new WebSocket(`${WS_BASE}/games/${gameId}/chat?token=${token}`);
     wsRef.current = ws;
     ws.onmessage = (e) => {
       try {
@@ -50,7 +50,7 @@ export default function RoomPage() {
   // Game room WebSocket (for GAME_START event)
   useEffect(() => {
     if (!token) return;
-    const ws = new WebSocket(`ws://localhost:8080/games/${gameId}/room?token=${token}`);
+    const ws = new WebSocket(`${WS_BASE}/games/${gameId}/room?token=${token}`);
     gameWsRef.current = ws;
     ws.onmessage = (e) => {
       try {

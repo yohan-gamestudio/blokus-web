@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { api } from '@/lib/api';
+import { api, WS_BASE } from '@/lib/api';
 import { useUser } from '@/lib/store';
 import { RoomSummary, ChatEvent } from '@/lib/types';
 
@@ -30,7 +30,7 @@ export default function LobbyPage() {
   // Lobby chat WebSocket
   useEffect(() => {
     if (!token) return;
-    const ws = new WebSocket(`ws://localhost:8080/chat?token=${token}`);
+    const ws = new WebSocket(`${WS_BASE}/chat?token=${token}`);
     wsRef.current = ws;
     ws.onmessage = (e) => {
       try {

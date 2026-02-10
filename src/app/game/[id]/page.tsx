@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUser } from '@/lib/store';
-import { api } from '@/lib/api';
+import { api, WS_BASE } from '@/lib/api';
 import { GameColor, GameView, GameEvent, PlayerBlock } from '@/lib/types';
 import { canPlace, embedOnBoard, normalize } from '@/lib/blockUtils';
 import Board from '@/components/Board';
@@ -29,7 +29,7 @@ export default function GamePage() {
       return;
     }
 
-    const ws = new WebSocket(`ws://localhost:8080/games/${gameId}/room?token=${token}`);
+    const ws = new WebSocket(`${WS_BASE}/games/${gameId}/room?token=${token}`);
     wsRef.current = ws;
 
     ws.onmessage = (e) => {
