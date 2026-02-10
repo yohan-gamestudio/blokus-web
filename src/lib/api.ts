@@ -1,7 +1,14 @@
 import { LoginRequest, LoginResponse, RoomSummary, RoomDetail, CreateRoomRequest, CreateRoomResponse, PlaceBlockRequest } from './types';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
-export const WS_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/^http/, 'ws');
+const API_BASE = '';
+
+function getWsBase() {
+  if (typeof window === 'undefined') return 'ws://localhost:8080';
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}`;
+}
+
+export const WS_BASE = typeof window !== 'undefined' ? getWsBase() : 'ws://localhost:8080';
 
 let authToken: string | null = null;
 
